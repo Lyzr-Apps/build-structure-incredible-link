@@ -1,0 +1,87 @@
+{
+  "workflow_name": "Research Assistant Workflow",
+  "workflow_type": "single_agent",
+  "created_at": "2026-01-31T00:00:00Z",
+  "nodes": [
+    {
+      "id": "user_input",
+      "type": "Input",
+      "label": "User Query",
+      "nodeCategory": "input",
+      "position": {
+        "x": 100,
+        "y": 200
+      }
+    },
+    {
+      "id": "research_assistant_agent",
+      "type": "Agent",
+      "label": "Research Assistant Agent",
+      "nodeCategory": "agent",
+      "agent_id": "697d90b3066158e77fde5222",
+      "position": {
+        "x": 400,
+        "y": 200
+      }
+    },
+    {
+      "id": "response_output",
+      "type": "Output",
+      "label": "Response",
+      "nodeCategory": "end",
+      "position": {
+        "x": 700,
+        "y": 200
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "user_input",
+      "target": "research_assistant_agent"
+    },
+    {
+      "source": "research_assistant_agent",
+      "target": "response_output"
+    }
+  ],
+  "agents": [
+    {
+      "agent_id": "697d90b3066158e77fde5222",
+      "name": "Research Assistant Agent",
+      "type": "single",
+      "description": "Answers user questions about DigitalScientist platform by searching the uploaded documentation, providing accurate information about its AI architecture, autonomous experimentation capabilities, and cloud lab integrations",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "has_knowledge_base": true,
+      "rag_id": "697d909efd1daac38e53c1de",
+      "rag_name": "digitalscientistdocumentationkbru1x",
+      "knowledge_base_name": "DigitalScientist Documentation KB",
+      "ingested_files": [
+        {
+          "filename": "DigitalScientist_Short.pdf",
+          "url": "https://asset.lyzr.app/2GwR0HG9"
+        }
+      ],
+      "trigger": "Send on Chat Interface",
+      "response_schema_file": "response_schemas/research_assistant_agent_response.json"
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "rag_id": "697d909efd1daac38e53c1de",
+      "rag_name": "digitalscientistdocumentationkbru1x",
+      "name": "DigitalScientist Documentation KB",
+      "description": "Knowledge base containing DigitalScientist platform documentation - AI architecture, autonomous experimentation capabilities, and cloud lab integrations",
+      "files": [
+        {
+          "filename": "DigitalScientist_Short.pdf",
+          "url": "https://asset.lyzr.app/2GwR0HG9",
+          "status": "ingesting"
+        }
+      ]
+    }
+  ]
+}
